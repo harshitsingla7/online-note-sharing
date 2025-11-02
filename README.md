@@ -41,13 +41,13 @@
 
 <div align="center">
 
-| Name | Role | LinkedIn/GitHub |
-|------|------|-----------------|
-| **👤 Atinya Thakur** | Lead Developer | [@atinya-thakur](https://github.com/atinya-thakur) |
-| **👤 Abhishek Mishra** | Backend Specialist | [@im-abhii](https://github.com/im-abhii) |
-| **👤 Vaibhav Sharma** | Frontend Designer | [@vaibhav-sharma](https://github.com/vaibhav-sharma) |
-| **👤 Angel Tiwari** | Database Architect | [@angel-tiwari](https://github.com/angel-tiwari) |
-| **👤 Rabhya Tyagi** | UI/UX Contributor | [@rabhya-tyagi](https://github.com/rabhya-tyagi) |
+| Name | Role |
+|------|------|
+| **👤 Atinya Thakur** | Backend | 
+| **👤 Abhishek Mishra** | Developer  | 
+| **👤 Vaibhav Sharma** | Frontend Designer |
+| **👤 Angel Tiwari** | Database Architect | 
+| **👤 Rabhya Tyagi** | UI/UX Contributor | 
 
 </div>
 
