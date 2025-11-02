@@ -1,0 +1,67 @@
+{% extends "dashboard_layout.html" %}
+
+{% block title %}Upload a New Note{% endblock %}
+
+{% block dashboard_content %}
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            
+            <h1>Upload a New Note</h1>
+            <p>Fill out the form below to add a new note to your collection.</p>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="card shadow-sm mt-4">
+                <div class="card-body p-4">
+                    <form action="/upload" method="POST" enctype="multipart/form-data">
+                        
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Note Title</label>
+                            <input type="text" class="form-control" id="title" name="title" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Category</label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="" disabled selected>-- Select a category --</option>
+                                <option value="Computer Science">Computer Science</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Biology">Biology</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="note_file" class="form-label">Note File (PDF, TXT, DOCX, etc.)</label>
+                            <input class="form-control" type="file" id="note_file" name="note_file" required>
+                        </div>
+                        
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" role="switch" id="is_public" name="is_public" value="true">
+                            <label class="form-check-label" for="is_public">Make this note public (visible to everyone in "Explore")</label>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Upload Note</button>
+                        </div>
+                        
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+{% endblock %}

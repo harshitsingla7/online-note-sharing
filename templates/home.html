@@ -1,0 +1,39 @@
+{% extends "public_layout.html" %}
+{% block title %}Home - Digital Notes App{% endblock %}
+
+{% block content %}
+<style>
+    .hero-section {
+        background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40'); /* A good generic tech/notes image */
+        background-size: cover;
+        background-position: center;
+        padding: 10rem 0;
+        border-radius: 15px;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    }
+</style>
+
+<div class="hero-section text-center">
+    <h1 class="display-4 fw-bold">Welcome to Notes App</h1>
+    <p class="lead fs-4">Your new hub for sharing and discovering notes.</p>
+    <a href="/register" class="btn btn-primary btn-lg mt-3">Get Started for Free</a>
+</div>
+
+<div class="container mt-5">
+    <div class="row text-center">
+        <div class="col-md-4">
+            <h3>Upload</h3>
+            <p>Easily upload and categorize your notes for safekeeping.</p>
+        </div>
+        <div class="col-md-4">
+            <h3>Share</h3>
+            <p>Make your notes public or share them privately with friends.</p>
+        </div>
+        <div class="col-md-4">
+            <h3>Discover</h3>
+            <p>Explore a public library of notes from all users.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
