@@ -1,62 +1,112 @@
 🚀 Digital Notes Sharing System
 
-A full-stack web application built as a DBMS project. This platform allows users to securely upload, categorize, and share notes, with a clean interface for discovering public documents.
+<p align="center">
+A full-stack web application for uploading, sharing, and discovering notes, built with Flask and a serverless PostgreSQL database.
+</p>
 
-(How to add your own screenshot: Go to the "Issues" tab in your GitHub repo, click "New Issue," drag one of your screenshots (like image_a1ffad.jpg) into the text box. GitHub will generate a URL. Copy that URL and paste it inside the ![](...) above, then delete the new issue.)
+<!-- Professional Badges -->
+
+<p align="center">
+<img src="https://www.google.com/search?q=https://img.shields.io/badge/Python-3.11-3776AB%3Fstyle%3Dfor-the-badge%26logo%3Dpython%26logoColor%3Dwhite" alt="Python Badge"/>
+<img src="https://www.google.com/search?q=https://img.shields.io/badge/Flask-3.0-000000%3Fstyle%3Dfor-the-badge%26logo%3Dflask%26logoColor%3Dwhite" alt="Flask Badge"/>
+<img src="https://www.google.com/search?q=https://img.shields.io/badge/PostgreSQL-Neon-336791%3Fstyle%3Dfor-the-badge%26logo%3Dpostgresql%26logoColor%3Dwhite" alt="PostgreSQL Badge"/>
+<img src="https://www.google.com/search?q=https://img.shields.io/badge/HTML5-E34F26%3Fstyle%3Dfor-the-badge%26logo%3Dhtml5%26logoColor%3Dwhite" alt="HTML5 Badge"/>
+<img src="https://www.google.com/search?q=https://img.shields.io/badge/CSS3-1572B6%3Fstyle%3Dfor-the-badge%26logo%3Dcss3%26logoColor%3Dwhite" alt="CSS3 Badge"/>
+</p>
+
+<!-- Project Screenshot -->
+
+<p align="center">
+<img src="https://www.google.com/search?q=https://placehold.co/1200x750/071227/FFFFFF%3Ftext%3DProject%2BScreenshot" alt="Project Screenshot" width="85%">
+</p>
+
+Note: To add your own screenshot, go to any "New Issue" in this repo, drag your image in, and copy the generated URL. Replace the src in the <img> tag above with your new URL.
 
 ✨ Core Features
 
-User Authentication: Secure user registration and login system with password hashing (werkzeug.security).
+🔐 User Authentication: Secure user registration and login system with password hashing (werkzeug.security).
 
-File Uploads: Users can upload notes (PDFs, text files, etc.) to their personal dashboard.
+📤 File Uploads: Users can upload notes (PDFs, text files, etc.) to their personal dashboard.
 
-Note Management: A "My Notes" dashboard where users can view, download, and delete their own uploads.
+🗂️ Note Management: A "My Notes" dashboard where users can view, download, and delete their own uploads.
 
-Public vs. Private: Full control over note visibility. Users can keep notes private or make them "public" for everyone to see.
+🔒 Public vs. Private: Full control over note visibility. Users can keep notes private or make them "public" for everyone to see.
 
-Public Exploration: A public "Explore Notes" page for all users (even those not logged in) to discover public notes.
+🌐 Public Exploration: A public "Explore Notes" page for all users (even those not logged in) to discover public notes.
 
-Dynamic Search & Filtering: The explore page features a live search bar (searches titles and descriptions) and one-click category filtering.
+🔍 Dynamic Search & Filtering: The explore page features a full-text search bar and one-click category filtering.
 
-Modern UI: A custom, responsive UI theme built with style.css over a Bootstrap 5 foundation, featuring a separate "public" layout and a private "dashboard" layout.
+🎨 Modern UI: A custom, responsive UI theme built with style.css over a Bootstrap 5 foundation, featuring a separate "public" layout and a private "dashboard" layout.
 
 🛠️ Technology Stack
 
-Backend: Python with the Flask web framework.
+Category
 
-Database: Neon (Serverless PostgreSQL).
+Technology
 
-ORM: SQLAlchemy (to manage database queries and models in Python).
+Purpose
 
-Frontend: HTML5, CSS3, and Bootstrap 5 (with a custom style.css theme).
+Backend
 
-Server Logic: Deployed using Gunicorn (for production-ready hosting).
+Python (Flask)
+
+Core application logic and routing.
+
+Database
+
+Neon (PostgreSQL)
+
+Serverless database for storing user and note data.
+
+ORM
+
+SQLAlchemy
+
+To manage database queries and models in Python.
+
+Frontend
+
+HTML5 / CSS3
+
+Structure and custom styling (the new theme).
+
+Framework
+
+Bootstrap 5
+
+Responsive layout and pre-built components.
+
+Security
+
+Werkzeug
+
+Hashing passwords and securing filenames.
 
 🧑‍💻 Meet the Team
 
 This project was designed and developed by:
 
-ATINYA THAKUR
+👤 ATINYA THAKUR
 
-ABHISHEK MISHRA
+👤 ABHISHEK MISHRA
 
-VAIBHAV SHARMA
+👤 VAIBHAV SHARMA
 
-ANGEL TIWARI
+👤 ANGEL TIWARI
 
-RABHYA TYAGI
+👤 RABHYA TYAGI
 
 🏃‍♂️ How to Run This Project Locally
 
 Follow these steps to get a copy of the project running on your own computer.
 
-1. Prerequisites
+1. 📦 Prerequisites
 
 Python (3.7+): python.org
 
 Git: git-scm.com
 
-2. Clone the Repository
+2. 🚀 Clone the Repository
 
 Open your terminal and clone the project.
 
@@ -64,7 +114,7 @@ git clone [https://github.com/im-abhii/digital-notes-app.git](https://github.com
 cd digital-notes-app
 
 
-3. Create Your Own Database (Neon)
+3. 💾 Create Your Own Database (Neon)
 
 You need your own cloud database to store your data.
 
@@ -105,9 +155,9 @@ CREATE TABLE shared_notes (
 );
 
 
-Copy Your Connection String: Go back to your Neon dashboard. Find the "Connection Details" widget and copy your connection string (it starts with postgres://...).
+Copy Connection String: Go back to your Neon dashboard. Find the "Connection Details" widget and copy your connection string (it starts with postgres://...).
 
-4. Configure the Project
+4. ⚙️ Configure the Project
 
 Open the project in VS Code.
 
@@ -122,7 +172,7 @@ Replace the placeholder text with your own Neon connection string.
 
 Save the app.py file.
 
-5. Install Dependencies & Run
+5. ▶️ Install Dependencies & Run
 
 Create a virtual environment:
 
