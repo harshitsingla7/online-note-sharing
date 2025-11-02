@@ -9,11 +9,17 @@ from sqlalchemy import or_ # Import 'or_' for search queries
 app = Flask(__name__)
 
 # --- 1. CONFIGURE THE APP ---
-CONNECTION_STRING = "postgresql://neondb_owner:npg_gm0iXcVwv4Et@ep-red-art-ad8ugkyu-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
-app.config['SQLALCHEMY_DATABASE_URI'] = CONNECTION_STRING.replace("postgres://", "postgresql://")
+# ADD THIS:
+DATABASE_URL = os.environ.get('DATABASE_URL')
+if not DATABASE_URL:
+    raise ValueError("No DATABASE_URL set for the application")
+app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URL.replace("postgres://", "postgresql://")
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SECRET_KEY'] = 'a_super_secret_key_12345'
-UPLOAD_FOLDER = 'uploads'
+# ADD THIS:
+# On Render, the persistent disk will be mounted at '/var/data/uploads'
+# We'll set a default 'uploads' folder for local testing
+UPLOAD_FOLDER = os.environ.get('UPLOAD_DIR', 'uploads')
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 # We'll skip the file size limit for now, as you requested.
 
@@ -234,4 +240,5 @@ def delete_note(note_id):
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
-    app.run(debug=True, port=5000)
+    # ADD THIS:
+app.run(debug=False, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
