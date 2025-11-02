@@ -1,92 +1,148 @@
-# 📝 Digital Notes App
+🚀 Digital Notes Sharing System
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
-[![Flask](https://img.shields.io/badge/Flask-2.0%2B-green.svg)](https://flask.palletsprojects.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-orange.svg)](https://neon.tech/)
+A full-stack web application built as a DBMS project. This platform allows users to securely upload, categorize, and share notes, with a clean interface for discovering public documents.
 
-> A modern, collaborative platform for uploading, sharing, and discovering notes. Built with Flask, secure authentication, and a vibrant community library. Perfect for students, professionals, and knowledge enthusiasts! 🚀
+(How to add your own screenshot: Go to the "Issues" tab in your GitHub repo, click "New Issue," drag one of your screenshots (like image_a1ffad.jpg) into the text box. GitHub will generate a URL. Copy that URL and paste it inside the ![](...) above, then delete the new issue.)
 
----
+✨ Core Features
 
-## ✨ **Core Ideas**
-- **Seamless Sharing**: Upload notes (PDFs, docs) with categories and toggle public/private access. 📤
-- **Community Discovery**: Explore public notes via search and filters. Search titles, descriptions, or categories. 🔍
-- **Secure & User-Friendly**: Role-based auth, file downloads, and deletions with owner checks. 🔒
-- **Responsive Design**: Clean, modern UI with Bootstrap and custom CSS for desktop/mobile. 📱
+User Authentication: Secure user registration and login system with password hashing (werkzeug.security).
 
----
+File Uploads: Users can upload notes (PDFs, text files, etc.) to their personal dashboard.
 
-## 🚀 **Features**
-| Feature | Description | Icon |
-|---------|-------------|------|
-| **User Authentication** | Register/Login/Logout with hashed passwords. Session management. | 👤 |
-| **Note Upload** | Add titles, descriptions, categories, and files. Public/private toggle. | 📎 |
-| **My Notes Dashboard** | View, delete, and manage personal notes. | 📚 |
-| **Public Exploration** | Browse shared notes with search/filter. Download directly. | 🌍 |
-| **File Handling** | Secure uploads to `/uploads/`, downloads via routes. | 💾 |
-| **Admin-Ready** | Extensible for stats, sharing logs (via `SharedNote` model). | ⚙️ |
+Note Management: A "My Notes" dashboard where users can view, download, and delete their own uploads.
 
----
+Public vs. Private: Full control over note visibility. Users can keep notes private or make them "public" for everyone to see.
 
-## 🛠️ **Tech Stack**
-- **Backend**: Flask (Python) + SQLAlchemy ORM
-- **Database**: Neon (Serverless PostgreSQL) – Easy setup, scalable.
-- **Frontend**: Bootstrap 5 + Custom CSS (Material-inspired gradients, responsive grids).
-- **Security**: Werkzeug (password hashing), Secure filenames for uploads.
-- **Deployment**: Local dev (port 5000), ready for Heroku/Render.
+Public Exploration: A public "Explore Notes" page for all users (even those not logged in) to discover public notes.
 
-```mermaid
-graph TD
-    A[User] --> B[Flask Routes]
-    B --> C[SQLAlchemy + Neon DB]
-    C --> D[File Uploads /uploads/]
-    B --> E[Bootstrap + Custom CSS]
-    E --> F[Responsive UI]
+Dynamic Search & Filtering: The explore page features a live search bar (searches titles and descriptions) and one-click category filtering.
 
-📦 Quick Start
-Prerequisites
+Modern UI: A custom, responsive UI theme built with style.css over a Bootstrap 5 foundation, featuring a separate "public" layout and a private "dashboard" layout.
 
-Python 3.8+
-PostgreSQL (via Neon: Free tier at neon.tech)
-Git
+🛠️ Technology Stack
 
-Installation
+Backend: Python with the Flask web framework.
 
-Clone the Repo:
-bashgit clone https://github.com/yourusername/digital-notes-app.git
+Database: Neon (Serverless PostgreSQL).
+
+ORM: SQLAlchemy (to manage database queries and models in Python).
+
+Frontend: HTML5, CSS3, and Bootstrap 5 (with a custom style.css theme).
+
+Server Logic: Deployed using Gunicorn (for production-ready hosting).
+
+🧑‍💻 Meet the Team
+
+This project was designed and developed by:
+
+ATINYA THAKUR
+
+ABHISHEK MISHRA
+
+VAIBHAV SHARMA
+
+ANGEL TIWARI
+
+RABHYA TYAGI
+
+🏃‍♂️ How to Run This Project Locally
+
+Follow these steps to get a copy of the project running on your own computer.
+
+1. Prerequisites
+
+Python (3.7+): python.org
+
+Git: git-scm.com
+
+2. Clone the Repository
+
+Open your terminal and clone the project.
+
+git clone [https://github.com/im-abhii/digital-notes-app.git](https://github.com/im-abhii/digital-notes-app.git)
 cd digital-notes-app
 
-Set Up Virtual Environment:
-bashpython -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-Install Dependencies:
-bashpip install -r requirements.txt
-(Create requirements.txt with: flask flask-sqlalchemy psycopg2-binary werkzeug)
-Configure Database:
+3. Create Your Own Database (Neon)
 
-Sign up at Neon for a free Postgres DB.
-Update app.py with your connection string:
-pythonCONNECTION_STRING = "postgresql://user:pass@host/db?sslmode=require"
+You need your own cloud database to store your data.
+
+Create Account: Go to Neon.tech and sign up for a free account.
+
+Create Project: On your Neon dashboard, create a new project.
+
+Run the SQL: When your project is ready, click on "SQL Editor". Copy the entire code block below and run it to create your tables.
+
+CREATE TABLE users (
+    user_id SERIAL PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE notes (
+    note_id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT,
+    file_path VARCHAR(512) NOT NULL,
+    owner_id INT NOT NULL,
+    category VARCHAR(50) NOT NULL, 
+    is_public BOOLEAN DEFAULT FALSE,
+    upload_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (owner_id) REFERENCES users(user_id)
+);
+
+CREATE TABLE shared_notes (
+    share_id SERIAL PRIMARY KEY,
+    note_id INT NOT NULL,
+    shared_with_user_id INT NOT NULL,
+    shared_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (note_id) REFERENCES notes(note_id) ON DELETE CASCADE,
+    FOREIGN KEY (shared_with_user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    UNIQUE(note_id, shared_with_user_id)
+);
 
 
+Copy Your Connection String: Go back to your Neon dashboard. Find the "Connection Details" widget and copy your connection string (it starts with postgres://...).
 
-Run the App:
-bashpython app.py
+4. Configure the Project
 
-Visit http://localhost:5000 🎉
-Tables auto-create on first run.
+Open the project in VS Code.
+
+Open the app.py file.
+
+Find this line (around line 10):
+
+CONNECTION_STRING = "PASTE_YOUR_FULL_NEON_CONNECTION_STRING_HERE"
 
 
+Replace the placeholder text with your own Neon connection string.
+
+Save the app.py file.
+
+5. Install Dependencies & Run
+
+Create a virtual environment:
+
+python -m venv venv
 
 
-📖 Usage Guide
+Activate the environment:
 
-Register/Login: Create an account at /register.
-Upload Notes: Go to /upload – Add title, desc, category, file.
-View My Notes: /my-notes – List with delete options.
-Explore Public: /explore – Search/filter shared notes, download.
-Logout: Clears session securely.
+(Windows): .\venv\Scripts\activate
 
-Pro Tip: Use categories like "Python", "Math" for better discovery! 🏷️
+(Mac/Linux): source venv/bin/activate
+
+Install all required libraries:
+
+pip install -r requirements.txt
+
+
+Run the app:
+
+python app.py
+
+
+Your app is now running on http://127.0.0.1:5000.
