@@ -1,70 +1,41 @@
-```markdown
-# 🚀 **Digital Notes Sharing System**
+# 📝 Digital Notes App
 
-<div align="center">
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
+[![Flask](https://img.shields.io/badge/Flask-2.0%2B-green.svg)](https://flask.palletsprojects.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-orange.svg)](https://neon.tech/)
 
-> A full-stack web application for uploading, sharing, and discovering notes, built with **Flask** and a serverless **PostgreSQL** database. Empower your ideas—share smarter, learn faster! 🌟
-
-</div>
-
-<br>
-
-## 🏆 **Project Overview**
-
-<div align="center">
-  <img src="https://placehold.co/1200x750/071227/FFFFFF?text=Digital+Notes+App+Screenshot&font=roboto" alt="Project Screenshot" width="85%" />
-  <br>
-  <small><i>*Note: To add your own screenshot, drag it into a "New Issue" on this repo and copy the generated URL. Replace the src above! 📸*</i></small>
-</div>
+> A modern, collaborative platform for uploading, sharing, and discovering notes. Built with Flask, secure authentication, and a vibrant community library. Perfect for students, professionals, and knowledge enthusiasts! 🚀
 
 ---
 
-## ✨ **Core Features**
+## ✨ **Core Ideas**
+- **Seamless Sharing**: Upload notes (PDFs, docs) with categories and toggle public/private access. 📤
+- **Community Discovery**: Explore public notes via search and filters. Search titles, descriptions, or categories. 🔍
+- **Secure & User-Friendly**: Role-based auth, file downloads, and deletions with owner checks. 🔒
+- **Responsive Design**: Clean, modern UI with Bootstrap and custom CSS for desktop/mobile. 📱
 
-| Feature | Description | Emoji |
-|---------|-------------|-------|
-| **🔐 User Authentication** | Secure registration, login, and logout with password hashing (Werkzeug). Session-based access control. | 🔐 |
-| **📤 File Uploads** | Upload notes (PDFs, docs, text) with titles, descriptions, and categories. Toggle public/private visibility. | 📤 |
-| **🗂️ Note Management** | Personal dashboard to view, download, and delete your notes. Owner-only permissions. | 🗂️ |
-| **🌐 Public Exploration** | Discover shared notes—no login required! Browse the community library. | 🌐 |
-| **🔍 Dynamic Search & Filtering** | Full-text search across titles/descriptions + category filters for easy discovery. | 🔍 |
-| **🎨 Modern UI** | Responsive design with Bootstrap 5 + custom CSS themes (public vs. private layouts). Dark sidebar, gradients, and hovers! | 🎨 |
+---
 
-<div align="center">
-  <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge&logo=github" alt="Active Status" />
-</div>
+## 🚀 **Features**
+| Feature | Description | Icon |
+|---------|-------------|------|
+| **User Authentication** | Register/Login/Logout with hashed passwords. Session management. | 👤 |
+| **Note Upload** | Add titles, descriptions, categories, and files. Public/private toggle. | 📎 |
+| **My Notes Dashboard** | View, delete, and manage personal notes. | 📚 |
+| **Public Exploration** | Browse shared notes with search/filter. Download directly. | 🌍 |
+| **File Handling** | Secure uploads to `/uploads/`, downloads via routes. | 💾 |
+| **Admin-Ready** | Extensible for stats, sharing logs (via `SharedNote` model). | ⚙️ |
 
 ---
 
 ## 🛠️ **Tech Stack**
+- **Backend**: Flask (Python) + SQLAlchemy ORM
+- **Database**: Neon (Serverless PostgreSQL) – Easy setup, scalable.
+- **Frontend**: Bootstrap 5 + Custom CSS (Material-inspired gradients, responsive grids).
+- **Security**: Werkzeug (password hashing), Secure filenames for uploads.
+- **Deployment**: Local dev (port 5000), ready for Heroku/Render.
 
-<div align="center">
-
-| Category | Technology | Purpose | Icon |
-|----------|------------|---------|------|
-| **Backend** | **Python (Flask)** | Core logic, routing, and API endpoints. | 🐍 |
-| **Database** | **Neon (PostgreSQL)** | Serverless, scalable DB for users/notes. | 🗄️ |
-| **ORM** | **SQLAlchemy** | Effortless DB queries and model management. | ⚡ |
-| **Frontend** | **HTML5 / CSS3** | Semantic structure + custom styling (gradients, animations). | 🎨 |
-| **Framework** | **Bootstrap 5** | Mobile-first responsive components. | 📱 |
-| **Security** | **Werkzeug** | Password hashing + secure file handling. | 🛡️ |
-
-</div>
-
-<br>
-
-```mermaid
-graph TD
-    A[👤 User] --> B[🚀 Flask Routes]
-    B --> C[🗄️ Neon PostgreSQL]
-    C --> D[📁 File Uploads]
-    B --> E[🎨 Bootstrap + CSS]
-    E --> F[📱 Responsive UI]
-    style A fill:#e1f5fe
-    style F fill:#f3e5f5
-```
-
----
 
 ## 👥 **Meet the Team**
 
