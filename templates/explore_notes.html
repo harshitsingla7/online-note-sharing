@@ -2,68 +2,55 @@
 {% block title %}Explore Notes{% endblock %}
 
 {% block content %}
-    <h1 class="mb-4">Explore Public Notes</h1>
-    <p>Here you can find all notes that other users have shared publicly.</p>
-    <div classcard-body p-4>
-    <div class="row g-2">
-        <div class="col-md-8">
-            <form action="/explore" method="GET" class="d-flex">
-                <input class="form-control me-2" type="search" 
-                       placeholder="Search by title or description..." 
-                       name="search_query" value="{{ request.args.get('search_query', '') }}">
-                <button class="btn btn-outline-primary" type="submit">Search</button>
-            </form>
-        </div>
-
-        <div class="col-md-4 text-md-end">
-            <div class="dropdown">
-                <button class="btn btn-secondary dropdown-toggle" type="button" id="categoryDropdown" 
-                        data-bs-toggle="dropdown" aria-expanded="false">
-                    Filter by Category
-                </button>
-                <ul class="dropdown-menu" aria-labelledby="categoryDropdown">
-                    <li><a class="dropdown-item" href="/explore">All Categories</a></li>
-                    <li><a class="dropdown-item" href="/explore?category=Computer+Science">Computer Science</a></li>
-                    <li><a class="dropdown-item" href="/explore?category=Physics">Physics</a></li>
-                    <li><a class="dropdown-item" href="/explore?category=Mathematics">Mathematics</a></li>
-                    <li><a class="dropdown-item" href="/explore?category=Biology">Biology</a></li>
-                </ul>
-            </div>
+    <div class="page-header">
+        <div>
+            <h1>Explore Public Notes</h1>
+            <p class="sub">Here you can find all notes that other users have shared publicly.</p>
         </div>
     </div>
-</div>
 
-    <hr>
+    <div class="container-card mb-4">
+        <form action="/explore" method="GET">
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <label class="form-label">Search Notes</label>
+                    <input class="form-control" type="search" 
+                           placeholder="Search by title or description..." 
+                           name="search_query" value="{{ request.args.get('search_query', '') }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Category</label>
+                    <select class="form-select" name="category" onchange="this.form.submit()">
+                        <option value="">All Categories</option>
+                        <option value="Computer Science" {% if request.args.get('category') == 'Computer Science' %}selected{% endif %}>Computer Science</option>
+                        <option value="Physics" {% if request.args.get('category') == 'Physics' %}selected{% endif %}>Physics</option>
+                        <option value="Mathematics" {% if request.args.get('category') == 'Mathematics' %}selected{% endif %}>Mathematics</option>
+                        <option value="Biology" {% if request.args.get('category') == 'Biology' %}selected{% endif %}>Biology</option>
+                    </select>
+                </div>
+            </div>
+        </form>
+    </div>
 
-    {% if public_notes %}
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-            
+    <div class="notes-grid">
+        {% if public_notes %}
             {% for note, author_username in public_notes %}
-            <div class="col">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title">{{ note.title }}</h5>
-                        
-                        <span class="badge bg-primary mb-2">{{ note.category }}</span>
-                        
-                        <p class="card-text text-muted mb-2">
-                            <small>By: {{ author_username }}</small>
-                        </p>
-                        
-                        <p class="card-text">{{ note.description }}</p>
-                    </div>
-                    <div class="card-footer bg-white border-0 p-3">
-                       <a href="{{ url_for('download_file', filename=note.file_path) }}" class="btn btn-sm btn-outline-primary">Download</a>
-                    </div>
+            <div class="note-card">
+                <div class="note-title">{{ note.title }}</div>
+                <div><span class="badge">{{ note.category }}</span></div>
+                <div class="note-meta">By: {{ author_username }}</div>
+                <p class="note-meta">{{ note.description | truncate(100) }}</p>
+                
+                <div class="note-actions">
+                    <a href="{{ url_for('download_file', filename=note.file_path) }}" class="btn btn-primary btn-sm">Download</a>
                 </div>
             </div>
             {% endfor %}
-
-        </div>
-    {% else %}
-        <div class="alert alert-info">
-            There are no public notes available right now.
-        </div>
-    {% endif %}
+        {% else %}
+            <div class="container-card text-center">
+                <p class="mb-0">There are no public notes matching your search.</p>
+            </div>
+        {% endif %}
+    </div>
 
 {% endblock %}

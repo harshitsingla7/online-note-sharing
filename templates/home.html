@@ -2,38 +2,70 @@
 {% block title %}Home - Digital Notes App{% endblock %}
 
 {% block content %}
-<style>
-    .hero-section {
-        background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40'); /* A good generic tech/notes image */
-        background-size: cover;
-        background-position: center;
-        padding: 10rem 0;
-        border-radius: 15px;
-        color: white;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
-    }
-</style>
-
-<div class="hero-section text-center">
-    <h1 class="display-4 fw-bold">Welcome to Notes App</h1>
-    <p class="lead fs-4">Your new hub for sharing and discovering notes.</p>
-    <a href="/register" class="btn btn-primary btn-lg mt-3">Get Started for Free</a>
-</div>
-
-<div class="container mt-5">
-    <div class="row text-center">
-        <div class="col-md-4">
-            <h3>Upload</h3>
-            <p>Easily upload and categorize your notes for safekeeping.</p>
-        </div>
-        <div class="col-md-4">
-            <h3>Share</h3>
-            <p>Make your notes public or share them privately with friends.</p>
-        </div>
-        <div class="col-md-4">
-            <h3>Discover</h3>
-            <p>Explore a public library of notes from all users.</p>
+<!-- Hero Section: Eye-catching entry point (right side as full landscape image) -->
+<!-- Hero Section: Full-width background image with centered text --><section class="hero">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-md-10">
+                <h1 class="display-4 fw-bold mb-3">Unlock Knowledge, Share Wisdom</h1>
+                <p class="lead sub mb-4">Join thousands of students and professionals discovering, organizing, and collaborating on notes that matter. Your ideas deserve an audience.</p>
+                <div class="d-flex gap-3 justify-content-center flex-wrap">
+                    <a href="/register" class="btn btn-primary btn-lg px-4">Start Sharing Free</a>
+                    <a href="/explore" class="btn btn-ghost btn-lg px-4">Browse Notes</a>
+                </div>
+            </div>
         </div>
     </div>
-</div>
+</section>
+
+<!-- The rest of your home.html code (Quick Stats, Features, CTA) stays the same below here --><!-- Quick Stats removed --><!-- Features: Core Value Props (force single row on md+ and equal-height cards) --><section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-8">
+                <h2 class="display-5 fw-bold mb-3">Why Choose Digital Notes?</h2>
+                <p class="lead sub">From quick uploads to global discovery, we've got you covered.</p>
+            </div>
+        </div>
+
+        <!-- Use row-cols to keep all feature cards in one row on md+ screens --><div class="row g-4 row-cols-1 row-cols-md-3">
+            <div class="col">
+                <div class="note-card h-100 text-center p-4 d-flex flex-column align-items-center justify-content-start">
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="bi bi-cloud-upload text-primary fs-1"></i>
+                    </div>
+                    <h3 class="note-title mb-3">Seamless Uploads</h3>
+                    <p class="note-meta mb-0">Categorize and secure your notes effortlessly. Support for PDFs, docs, and more.</p>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="note-card h-100 text-center p-4 d-flex flex-column align-items-center justify-content-start">
+                    <div class="bg-purple bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px; background-color: rgba(138, 43, 226, 0.1);">
+                        <i class="bi bi-share fs-1" style="color: #8a2be2;"></i>
+                    </div>
+                    <h3 class="note-title mb-3">Smart Sharing</h3>
+                    <p class="note-meta mb-0">Go public for discovery or private for collaboration. Control who sees what.</p>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="note-card h-100 text-center p-4 d-flex flex-column align-items-center justify-content-start">
+                    <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                        <i class="bi bi-search text-success fs-1"></i>
+                    </div>
+                    <h3 class="note-title mb-3">Endless Discovery</h3>
+                    <p class="note-meta mb-0">Search, filter, and download from a vibrant community library.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA: Drive Conversions --><section class="py-5 bg-primary text-white text-center">
+    <div class="container">
+        <h2 class="display-6 fw-bold mb-3">Ready to Dive In?</h2>
+        <p class="lead mb-4">Sign up today and transform how you capture and share knowledge.</p>
+        <a href="/register" class="btn btn-light btn-lg px-5">Create Free Account</a>
+    </div>
+</section>
 {% endblock %}

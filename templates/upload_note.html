@@ -1,67 +1,71 @@
 {% extends "dashboard_layout.html" %}
-
 {% block title %}Upload a New Note{% endblock %}
 
 {% block dashboard_content %}
-    <div class="row justify-content-center">
-        <div class="col-md-10">
-            
-            <h1>Upload a New Note</h1>
-            <p>Fill out the form below to add a new note to your collection.</p>
+    <div class="page-header">
+        <h1>Upload a New Note</h1>
+        <p class="sub">Fill out the form below to add a new note to your collection.</p>
+    </div>
+
+    <div class="grid-cols">
+        <div class="container-card">
             
             {% with messages = get_flashed_messages(with_categories=true) %}
                 {% if messages %}
                     {% for category, message in messages %}
-                        <div class="alert alert-{{ category }}" role="alert">
+                        <div class="alert alert-danger" role="alert">
                             {{ message }}
                         </div>
                     {% endfor %}
                 {% endif %}
             {% endwith %}
 
-            <div class="card shadow-sm mt-4">
-                <div class="card-body p-4">
-                    <form action="/upload" method="POST" enctype="multipart/form-data">
-                        
-                        <div class="mb-3">
-                            <label for="title" class="form-label">Note Title</label>
-                            <input type="text" class="form-control" id="title" name="title" required>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label for="description" class="form-label">Description</label>
-                            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label for="category" class="form-label">Category</label>
-                            <select class="form-select" id="category" name="category" required>
-                                <option value="" disabled selected>-- Select a category --</option>
-                                <option value="Computer Science">Computer Science</option>
-                                <option value="Physics">Physics</option>
-                                <option value="Mathematics">Mathematics</option>
-                                <option value="Biology">Biology</option>
-                            </select>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label for="note_file" class="form-label">Note File (PDF, TXT, DOCX, etc.)</label>
-                            <input class="form-control" type="file" id="note_file" name="note_file" required>
-                        </div>
-                        
-                        <div class="form-check form-switch mb-3">
-                            <input class="form-check-input" type="checkbox" role="switch" id="is_public" name="is_public" value="true">
-                            <label class="form-check-label" for="is_public">Make this note public (visible to everyone in "Explore")</label>
-                        </div>
-                        
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-primary btn-lg">Upload Note</button>
-                        </div>
-                        
-                    </form>
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+                
+                <div class="mb-3">
+                    <label for="title" class="form-label">Note Title</label>
+                    <input type="text" class="form-control" id="title" name="title" required>
                 </div>
-            </div>
-
+                
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="category" class="form-label">Category</label>
+                    <select class="form-select" id="category" name="category" required>
+                        <option value="" disabled selected>-- Select a category --</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Biology">Biology</option>
+                    </select>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="note_file" class="form-label">Note File</label>
+                    <input class="form-control" type="file" id="note_file" name="note_file" required>
+                </div>
+                
+                <label class="switch mb-3">
+                    <input type="checkbox" role="switch" id="is_public" name="is_public" value="true">
+                    <span class="track"><span class="thumb"></span></span>
+                    <span>Make this note public</span>
+                </label>
+                
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">Upload Note</button>
+                </div>
+                
+            </form>
+        </div>
+        
+        <div class="container-card">
+            <h4>Upload Tips</h4>
+            <p class="form-help">Make sure your file is a common format (PDF, DOCX, TXT).</p>
+            <p class="form-help">If you make your note "public," it will be visible to everyone on the "Explore Notes" page.</p>
+            <p class="form-help">If you keep it private, only you will see it on your "My Notes" page.</p>
         </div>
     </div>
 {% endblock %}
