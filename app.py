@@ -9,7 +9,7 @@ from sqlalchemy import or_ # Import 'or_' for search queries
 app = Flask(__name__)
 
 # --- 1. CONFIGURE THE APP ---
-CONNECTION_STRING = "postgresql://neondb_owner:npg_gm0iXcVwv4Et@ep-red-art-ad8ugkyu-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+CONNECTION_STRING = "postgresql://neondb_owner:npg_FPOo8KQZELj1@ep-billowing-bush-adwq5se7-pooler.c-2.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
 app.config['SQLALCHEMY_DATABASE_URI'] = CONNECTION_STRING.replace("postgres://", "postgresql://")
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SECRET_KEY'] = 'a_super_secret_key_12345'
