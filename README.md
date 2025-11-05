@@ -43,11 +43,9 @@
 
 | Name | Role |
 |------|------|
-| **👤 Atinya Thakur** | Backend | 
-| **👤 Abhishek Mishra** | Developer  | 
-| **👤 Vaibhav Sharma** | Frontend Designer |
-| **👤 Angel Tiwari** | Database Architect | 
-| **👤 Rabhya Tyagi** | UI/UX Contributor | 
+| **👤 Harshit Singla** | Backend | 
+| **👤 Bhavya Sharma** | Developer  | 
+| **👤 Smriti Singh** | UI/UX Contributor | 
 
 </div>
 
